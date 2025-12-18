@@ -15,7 +15,8 @@ espressoCore = "3.5.1"
 kotlinxCoroutinesAndroid = "1.7.1"
 library = "1.6.2"
 lifecycleRuntimeKtx = "2.7.0"
-activityCompose = "1.8.2"
+activity = "1.9.2"                # ✅ GANTI dari 1.11.0 → 1.9.2
+activityCompose = "1.9.2"         # ✅ GANTI dari 1.8.2 → 1.9.2
 composeBom = "2023.08.00"
 loggingInterceptor = "4.12.0"
 lottieCompose = "4.0.0"
@@ -31,6 +32,10 @@ roomCompiler = "2.5.2"
 roomRuntime = "2.5.2"
 roomKTX = "2.5.2"
 playServicesPal = "20.3.0"
+appcompat = "1.7.1"
+constraintlayout = "2.2.1"
+composeAnimation = "1.6.5"
+
 
 
 [libraries]
@@ -73,6 +78,11 @@ logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", ver
 material = { module = "com.google.android.material:material", version.ref = "material" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 play-services-pal = { group = "com.google.android.gms", name = "play-services-pal", version.ref = "playServicesPal" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-compose-animation = { group = "androidx.compose.animation", name = "animation", version.ref = "composeAnimation" }
+
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

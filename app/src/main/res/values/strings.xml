@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name">Vibe Store</string>
+    <string name="app_name">Innotech Store</string>
     <string name="sign_up">Sign Up</string>
     <string name="login">Login</string>
     <string name="welcome_back_1">Welcome Back!</string>
-    <string name="welcome_back_2">Find Your Style Now</string>
+    <string name="welcome_back_2">One Solution for Every IT Need</string>
     <string name="get_started">Get Started</string>
-    <string name="welcome_1">DISCOVERING YOUR FASHION STYLE</string>
-    <string name="welcome_2">Find the perfect outfit for any occasion, from casual wear to formal attire</string>
+    <string name="welcome_1">EXPLORE EFFICIENT IT PROCUREMENT SOLUTIONS</string>
+    <string name="welcome_2">Smarter IT Procurement for Faster Decisions and Leaner Operations</string>
     <string name="continue_with_google">Continue with google</string>
     <string name="continue_with_facebook">Continue with facebook</string>
     <string name="continue_as_guest">Continue as guest</string>

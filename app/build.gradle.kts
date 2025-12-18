@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.vibestore"
+    namespace = "com.example.innotechstore"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.vibestore"
+        applicationId = "com.example.innotechstore"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -21,17 +21,13 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        signingConfig = signingConfigs.getByName("debug")
-
-        val keyStoreFile = project.rootProject.file("local.properties")
-        val properties = Properties()
-        properties.load(keyStoreFile.inputStream())
-        val apiKey = properties.getProperty("API_KEY") ?: ""
-        manifestPlaceholders["MAPS_API_KEY"] = apiKey
     }
+
     buildFeatures {
         buildConfig = true
+        compose = true
     }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -41,31 +37,45 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = "17"
     }
-    buildFeatures {
-        compose = true
-    }
+
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.1"
     }
+
     packaging {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            pickFirsts += listOf("META-INF/AL2.0", "META-INF/LGPL2.1")
         }
     }
 }
 
 dependencies {
+    // SEMUA YANG BERKAITAN GOOGLE MAPS SUDAH DIHAPUS
+    // implementation(libs.play.services.maps)          ← DIHAPUS
+    // implementation(libs.play.services.location)     ← DIHAPUS
+    // implementation(libs.maps.compose)               ← DIHAPUS
+
+    // GANTI JADI OPENSTREETMAP (GRATIS SELAMANYA!)
+    implementation("org.osmdroid:osmdroid-android:6.1.16")
+
+    // TAMBAHKAN INI — INI YANG BIKIN FUSEDLOCATION & LATLNG KELIHATAN!
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.android.gms:play-services-maps:19.0.0")
+
+    // BUAT collectAsStateWithLifecycle (WAJIB!)
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.0")
+
+    // Sisanya tetap sama (nggak usah dihapus)
     implementation(libs.lottie.compose)
-    implementation(libs.play.services.maps)
-    implementation(libs.play.services.location)
-    implementation(libs.maps.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.library)
     implementation(libs.google.accompanist.systemuicontroller)
@@ -92,6 +102,9 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.material)
     implementation(libs.play.services.pal)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.constraintlayout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -102,4 +115,5 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.room.compiler)
+    implementation(libs.androidx.compose.animation)
 }
